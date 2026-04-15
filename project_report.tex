@@ -1,0 +1,660 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{fontawesome5}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% Define enhanced colors
+\definecolor{primary}{HTML}{2563EB}
+\definecolor{secondary}{HTML}{1D4ED8}
+\definecolor{accent}{HTML}{059669}
+\definecolor{lightbg}{HTML}{F8FAFC}
+\definecolor{darktext}{HTML}{1E293B}
+\definecolor{mediumtext}{HTML}{334155}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{codeborder}{HTML}{E2E8F0}
+
+% Code listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{accent}\itshape,
+    keywordstyle=\color{primary}\bfseries,
+    numberstyle=\tiny\color{mediumtext},
+    stringstyle=\color{secondary},
+    basicstyle=\fontsize{8.5}{10}\ttfamily,
+    numbers=left,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    framesep=6pt,
+    rulecolor=\color{codeborder},
+    tabsize=2,
+    showspaces=false,
+    showstringspaces=false,
+    captionpos=b,
+    escapeinside={(*@}{@*)}
+}
+
+% Section formatting
+\titleformat{\section}
+  {\large\bfseries\color{primary}}
+  {}{0pt}{}
+  [\vspace{2pt}\titlerule\vspace{8pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{secondary}}
+  {}{0pt}{}
+
+% List formatting
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+
+% Title formatting
+\pretitle{\begin{center}\LARGE\bfseries\color{primary}}
+\posttitle{\par\end{center}\vskip 0.5em}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}}
+\predate{\begin{center}\large}
+\postdate{\par\end{center}
+\vskip 0.5em}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Student Management System Report}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Paragraph spacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% Enhanced table styling
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Info boxes
+\tcbset{
+    enhanced,
+    colback=lightbg!50!white,
+    colframe=primary!60!black,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=4pt,
+    right=4pt,
+    top=2pt,
+    bottom=2pt
+}
+
+\title{\textbf{Student Management System}\\[0.5em]\large Java Swing Desktop Application with MySQL Database}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\textbf{Project Report}
+\end{center}
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+This project is a \textbf{Student Management System} developed in Java using Swing for the graphical user interface (GUI) and MySQL for data persistence. The application provides a complete CRUD (Create, Read, Update, Delete) interface for managing student records.
+
+\section{Project Overview}
+The application is designed to:
+\begin{itemize}
+    \item Provide a user-friendly graphical interface for managing student data
+    \item Store student information in a MySQL database
+    \item Allow users to Add, Update, Delete, and View student records
+    \item Search for students by name
+    \item Export data to CSV format
+    \item Include authentication for secure access
+\end{itemize}
+
+\section{Technical Stack}
+\begin{itemize}
+    \item \textbf{Language}: Java
+    \item \textbf{GUI Framework}: Java Swing
+    \item \textbf{Database}: MySQL
+    \item \textbf{Driver}: MySQL Connector/J (mysql-connector-j-8.0.33.jar)
+    \item \textbf{Compilation}: Manual compilation with \texttt{javac}
+\end{itemize}
+
+\section{System Architecture}
+
+\subsection{Class Structure}
+The application follows a single-class architecture with all components defined within the \texttt{StudentManagementSystem} class:
+
+\begin{itemize}
+    \item \textbf{Main Class}: \texttt{StudentManagementSystem extends JFrame implements ActionListener}
+    \item \textbf{UI Components}: JTextField, JTable, JButton, JPanel
+    \item \textbf{Database Connection}: JDBC Connection object
+    \item \textbf{Data Model}: DefaultTableModel for table display
+\end{itemize}
+
+\subsection{Database Schema}
+The application connects to a MySQL database named \texttt{studentdb} with a table named \texttt{students}:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Column} & \textbf{Type} & \textbf{Description} \\
+\hline
+id & INT & Primary Key - Student ID \\
+name & VARCHAR & Student Name \\
+age & INT & Student Age \\
+email & VARCHAR & Email Address \\
+course & VARCHAR & Course Name \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Features}
+
+\section{Code Structure}
+
+\subsection{Key Methods}
+\begin{enumerate}
+    \item \texttt{connectDB()} - Establishes MySQL database connection
+    \item \texttt{add()} - Inserts new student record
+    \item \texttt{update()} - Updates existing student record
+    \item \texttt{delete()} - Deletes student record with confirmation
+    \item \texttt{search()} - Searches students by name
+    \item \texttt{loadTable()} - Refreshes table with all records
+    \item \texttt{exportCSV()} - Exports data to CSV file
+    \item \texttt{validateFields()} - Validates user input
+\end{enumerate}
+
+\subsection{UI Component Methods}
+\begin{itemize}
+    \item \texttt{field()} - Creates styled text fields
+    \item \texttt{label()} - Creates styled labels
+    \item \texttt{button()} - Creates gradient-styled buttons
+\end{itemize}
+
+\section{Database Configuration}
+\begin{lstlisting}[language=SQL, style=mystyle]
+URL: jdbc:mysql://localhost:3306/studentdb
+Username: root
+Password: root123
+\end{lstlisting}
+
+\section{Project Files}
+
+\section{Screenshots Description}
+The application features:
+\begin{itemize}
+    \item Dark background (RGB: 30, 30, 30) with white text
+    \item Gradient blue buttons with rounded corners
+    \item Form panel with 6 input fields in a 3x4 grid
+    \item Scrollable table displaying student data
+    \item Button panel at the bottom with all operations
+\end{itemize}
+
+\section{Validation and Error Handling}
+\begin{itemize}
+    \item Required field validation - all fields must be filled
+    \item Numeric validation - ID and Age must be integers
+    \item Email validation - must contain '@' symbol
+    \item Delete confirmation - prevents accidental deletion
+    \item Exception handling - displays error messages via JOptionPane
+\end{itemize}
+
+\section{How to Run}
+\begin{enumerate}
+    \item Ensure MySQL is running and database \texttt{studentdb} exists
+    \item Compile the Java file:
+    \begin{verbatim}
+    javac StudentManagementSystem.java
+    \end{verbatim}
+    \item Run the application:
+    \begin{verbatim}
+    java StudentManagementSystem
+    \end{verbatim}
+    \item Login with credentials (admin/1234)
+\end{enumerate}
+
+\section{Dependencies}
+\begin{itemize}
+    \item Java Development Kit (JDK)
+    \item MySQL Server
+    \item MySQL Connector/J JAR file
+\end{itemize}
+
+\section{Conclusion}
+This Student Management System demonstrates the practical implementation of Java Swing GUI programming with MySQL database connectivity. It provides a complete solution for managing student records with features like CRUD operations, search functionality, CSV export, and secure authentication.
+
+\section{Source Code}
+\lstset{style=mystyle}
+\begin{lstlisting}[language=Java]
+// ================= IMPORT LIBRARIES =================
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+import java.sql.*;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+
+// ================= MAIN CLASS =================
+public class StudentManagementSystem extends JFrame implements ActionListener {
+
+    // ===== INPUT FIELDS =====
+    JTextField idField, nameField, ageField, emailField, courseField, searchField;
+
+    // ===== TABLE =====
+    JTable table;
+    DefaultTableModel model;
+
+    // ===== DATABASE CONNECTION =====
+    Connection conn;
+
+    // ===== BUTTONS =====
+    JButton addBtn, updateBtn, deleteBtn, viewBtn, searchBtn, exportBtn, clearBtn;
+
+    // ================= CONSTRUCTOR =================
+    public StudentManagementSystem() {
+
+        // Window settings
+        setTitle("Student Management System");
+        setSize(1000, 600);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout(10, 10));
+
+        // Theme colors
+        Color bg = new Color(30, 30, 30);
+        Color fg = Color.WHITE;
+
+        // ================= FORM PANEL =================
+        JPanel form = new JPanel(new GridLayout(3, 4, 10, 10));
+        form.setBackground(bg);
+
+        // Initialize fields
+        idField = field(bg, fg);
+        nameField = field(bg, fg);
+        ageField = field(bg, fg);
+        emailField = field(bg, fg);
+        courseField = field(bg, fg);
+        searchField = field(bg, fg);
+
+        // Add labels + fields
+        form.add(label("ID", fg)); form.add(idField);
+        form.add(label("Name", fg)); form.add(nameField);
+        form.add(label("Age", fg)); form.add(ageField);
+        form.add(label("Email", fg)); form.add(emailField);
+        form.add(label("Course", fg)); form.add(courseField);
+        form.add(label("Search", fg)); form.add(searchField);
+
+        add(form, BorderLayout.NORTH);
+
+        // ================= TABLE =================
+        model = new DefaultTableModel(
+                new String[]{"ID", "Name", "Age", "Email", "Course"}, 0);
+
+        table = new JTable(model);
+        table.setBackground(bg);
+        table.setForeground(fg);
+
+        add(new JScrollPane(table), BorderLayout.CENTER);
+
+        // Auto-fill form when row clicked
+        table.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                int row = table.getSelectedRow();
+
+                idField.setText(model.getValueAt(row, 0).toString());
+                nameField.setText(model.getValueAt(row, 1).toString());
+                ageField.setText(model.getValueAt(row, 2).toString());
+                emailField.setText(model.getValueAt(row, 3).toString());
+                courseField.setText(model.getValueAt(row, 4).toString());
+            }
+        });
+
+        // ================= BUTTON PANEL =================
+        JPanel buttons = new JPanel();
+        buttons.setBackground(bg);
+
+        // Create buttons
+        addBtn = button("Add");
+        updateBtn = button("Update");
+        deleteBtn = button("Delete");
+        viewBtn = button("View");
+        searchBtn = button("Search");
+        exportBtn = button("CSV");
+        clearBtn = button("Clear");
+
+        // Add buttons to panel
+        buttons.add(addBtn);
+        buttons.add(updateBtn);
+        buttons.add(deleteBtn);
+        buttons.add(viewBtn);
+        buttons.add(searchBtn);
+        buttons.add(exportBtn);
+        buttons.add(clearBtn);
+
+        add(buttons, BorderLayout.SOUTH);
+
+        // Event listeners
+        addBtn.addActionListener(this);
+        updateBtn.addActionListener(this);
+        deleteBtn.addActionListener(this);
+        viewBtn.addActionListener(this);
+        searchBtn.addActionListener(this);
+        exportBtn.addActionListener(this);
+        clearBtn.addActionListener(this);
+
+        // DB + initial load
+        connectDB();
+        loadTable();
+
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+
+    // ================= TEXT FIELD STYLE =================
+    JTextField field(Color bg, Color fg) {
+        JTextField f = new JTextField();
+        f.setBackground(bg);
+        f.setForeground(fg);
+        f.setCaretColor(Color.WHITE);
+        return f;
+    }
+
+    // ================= LABEL STYLE =================
+    JLabel label(String t, Color fg) {
+        JLabel l = new JLabel(t);
+        l.setForeground(fg);
+        return l;
+    }
+
+    // ================= BUTTON STYLE =================
+    JButton button(String text) {
+        JButton btn = new JButton(text) {
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g;
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+
+                GradientPaint gp = new GradientPaint(
+                        0, 0, new Color(0, 153, 255),
+                        0, getHeight(), new Color(0, 102, 204));
+
+                g2.setPaint(gp);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
+
+                super.paintComponent(g);
+            }
+        };
+
+        btn.setContentAreaFilled(false);
+        btn.setFocusPainted(false);
+        btn.setForeground(Color.WHITE);
+        btn.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
+        btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        return btn;
+    }
+
+    // ================= DATABASE CONNECTION =================
+    void connectDB() {
+        try {
+            conn = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/studentdb",
+                    "root",
+                    "root123");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= EVENT HANDLING =================
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == addBtn) add();
+        if (e.getSource() == updateBtn) update();
+        if (e.getSource() == deleteBtn) delete();
+        if (e.getSource() == viewBtn) loadTable();
+        if (e.getSource() == searchBtn) search();
+        if (e.getSource() == exportBtn) exportCSV();
+        if (e.getSource() == clearBtn) clearFields();
+    }
+
+    // ================= VALIDATION =================
+    boolean validateFields() {
+        if (idField.getText().isEmpty() ||
+                nameField.getText().isEmpty() ||
+                ageField.getText().isEmpty() ||
+                emailField.getText().isEmpty() ||
+                courseField.getText().isEmpty()) {
+
+            JOptionPane.showMessageDialog(this, "All fields are required!");
+            return false;
+        }
+
+        try {
+            Integer.parseInt(idField.getText());
+            Integer.parseInt(ageField.getText());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "ID and Age must be numbers!");
+            return false;
+        }
+
+        if (!emailField.getText().contains("@")) {
+            JOptionPane.showMessageDialog(this, "Invalid Email!");
+            return false;
+        }
+
+        return true;
+    }
+
+    // ================= ADD STUDENT =================
+    void add() {
+        if (!validateFields()) return;
+
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "insert into students values(?,?,?,?,?)");
+
+            ps.setInt(1, Integer.parseInt(idField.getText()));
+            ps.setString(2, nameField.getText());
+            ps.setInt(3, Integer.parseInt(ageField.getText()));
+            ps.setString(4, emailField.getText());
+            ps.setString(5, courseField.getText());
+
+            ps.executeUpdate();
+            loadTable();
+            clearFields();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= UPDATE STUDENT =================
+    void update() {
+        if (!validateFields()) return;
+
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "update students set name=?,age=?,email=?,course=? where id=?");
+
+            ps.setString(1, nameField.getText());
+            ps.setInt(2, Integer.parseInt(ageField.getText()));
+            ps.setString(3, emailField.getText());
+            ps.setString(4, courseField.getText());
+            ps.setInt(5, Integer.parseInt(idField.getText()));
+
+            ps.executeUpdate();
+            loadTable();
+            clearFields();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= DELETE STUDENT =================
+    void delete() {
+
+        if (idField.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter ID to delete!");
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete this student?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "delete from students where id=?");
+
+            ps.setInt(1, Integer.parseInt(idField.getText()));
+            ps.executeUpdate();
+
+            loadTable();
+            clearFields();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= SEARCH STUDENT =================
+    void search() {
+        try {
+            model.setRowCount(0);
+
+            PreparedStatement ps = conn.prepareStatement(
+                    "select * from students where name like ?");
+
+            ps.setString(1, "%" + searchField.getText() + "%");
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                model.addRow(new Object[]{
+                        rs.getInt(1),
+                        rs.getString(2),
+                        rs.getInt(3),
+                        rs.getString(4),
+                        rs.getString(5)
+                });
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= LOAD TABLE =================
+    void loadTable() {
+        try {
+            model.setRowCount(0);
+
+            ResultSet rs = conn.createStatement()
+                    .executeQuery("select * from students");
+
+            while (rs.next()) {
+                model.addRow(new Object[]{
+                        rs.getInt(1),
+                        rs.getString(2),
+                        rs.getInt(3),
+                        rs.getString(4),
+                        rs.getString(5)
+                });
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= EXPORT CSV =================
+    void exportCSV() {
+        try {
+            FileWriter fw = new FileWriter("students.csv");
+
+            for (int i = 0; i < model.getRowCount(); i++) {
+                fw.write(
+                        model.getValueAt(i, 0) + "," +
+                        model.getValueAt(i, 1) + "," +
+                        model.getValueAt(i, 2) + "," +
+                        model.getValueAt(i, 3) + "," +
+                        model.getValueAt(i, 4) + "\n"
+                );
+            }
+
+            fw.close();
+            JOptionPane.showMessageDialog(this, "Exported CSV");
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e);
+        }
+    }
+
+    // ================= CLEAR FIELDS =================
+    void clearFields() {
+        idField.setText("");
+        nameField.setText("");
+        ageField.setText("");
+        emailField.setText("");
+        courseField.setText("");
+        searchField.setText("");
+        idField.requestFocus();
+    }
+
+    // ================= MAIN METHOD =================
+    public static void main(String[] args) {
+
+        String user = JOptionPane.showInputDialog("Enter Username:");
+        String pass = JOptionPane.showInputDialog("Enter Password:");
+
+        if ("admin".equals(user) && "1234".equals(pass)) {
+            new StudentManagementSystem();
+        } else {
+            JOptionPane.showMessageDialog(null, "Access Denied");
+        }
+    }
+}
+\end{lstlisting}
+
+\end{document}
